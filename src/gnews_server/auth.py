@@ -63,7 +63,7 @@ class AuthMiddleware(BaseHTTPMiddleware):
             return JSONResponse(
                 status_code=e.status_code,
                 content={"error":"unauthorized" if e.status_code == 401 else "forbidden", "error_description": e.detail},
-                header={
+                headers={
                     "WWW-Authenticate": f'Bearer realm="OAuth", resource_metadata="{settings.SCALEKIT_RESOURCE_METADATA_URL}"'
                 }
             )
