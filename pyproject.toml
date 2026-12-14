@@ -1,0 +1,28 @@
+[project]
+name = "gnews-server"
+version = "0.1.0"
+description = "MCP server for the GNews API"
+readme = "README.md"
+authors = [
+    { name = "Andres Salgado", email = "andres.salgado@skyworksinc.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.168.0",
+    "fastmcp>=3.4.13",
+    "httpx>=0.27,<1",
+    "mcp>=1.26,<2",
+    "scalekit-sdk-python>=2.3.2",
+]
+
+[project.scripts]
+gnews-server = "gnews_server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.workspace]
+members = [
+    "gnews-remote-mcp",
+]
