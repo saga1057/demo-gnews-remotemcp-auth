@@ -18,10 +18,10 @@ app = FastAPI(lifespan=lifespan)
 #CORS Middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], #["*"] only for dev
+    allow_origins=["http://localhost:*", "https://demo-gnews-remotemcp-auth-enn2.onrender.com"], #["*"] only for dev
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allow_headers=["*"]
+    allow_headers=["*"],
 )
 
 # MCP well-known endpoint
