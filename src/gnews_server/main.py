@@ -2,7 +2,6 @@ import contextlib
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-#from mcp.server.transport_security import TransportSecuritySettings
 
 from auth import AuthMiddleware
 from config import settings
@@ -15,14 +14,6 @@ async def lifespan(app: FastAPI):
         yield
 
 app = FastAPI(lifespan=lifespan)
-
-# #Tunnel Transport Security
-# #Taken from: https://mcpplaygroundonline.com/blog/mcp-localhost-cors-connection-refused#host
-# security = TransportSecuritySettings(
-#     enable_dns_rebinding_protection=True,
-#     allowed_hosts=["127.0.0.1:*", "localhost:*", "https://demo-gnews-remotemcp-auth-enn2.onrender.com"],
-#     allowed_origins=["http://127.0.0.1:*", "http://localhost:*"],
-# )
 
 #CORS Middleware
 app.add_middleware(
@@ -44,7 +35,7 @@ async def oauth_protected_resource_metadata():
     return response
 
 # Create and mount the MCP server with authentication
-mcp_server = gnews_mcp_server.streamable_http_app()
+mcp_server = gnews_mcp_server.mcp_server = gnews_mcp_server.streamable_http_app()
 app.add_middleware(AuthMiddleware)
 app.mount("/", mcp_server)
 

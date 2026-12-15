@@ -1,6 +1,7 @@
 import os
 from typing import Literal
 from venv import logger
+from mcp.server.transport_security import TransportSecuritySettings
 
 import httpx
 from mcp.server.fastmcp import FastMCP
@@ -8,7 +9,12 @@ from mcp.server.fastmcp import FastMCP
 GNEWS_API_BASE_URL = "https://gnews.io/api/v4"
 REQUEST_TIMEOUT_SECONDS = 30.0
 
-mcp = FastMCP("GNews")
+mcp = FastMCP(
+    "GNews",
+    transport_security=TransportSecuritySettings(
+        allowed_hosts=["demo-gnews-remotemcp-auth-enn2.onrender.com"],
+    ),
+)
 
 def get_api_key() -> str:
     """Get the GNews API key from the environment variable GNEWS_API_KEY."""
