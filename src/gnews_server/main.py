@@ -45,7 +45,7 @@ async def oauth_protected_resource_metadata():
 
 # Create and mount the MCP server with authentication
 # mcp_server = gnews_mcp_server.streamable_http_app() #CORS Middleware
-mcp_server = gnews_mcp_server.streamable_http_app(transport_security=security) #Tunnel Transport Security
+mcp_server = gnews_mcp_server.streamable_http_app(security_settings=security) #Tunnel Transport Security
 app.add_middleware(AuthMiddleware)
 app.mount("/", mcp_server)
 
