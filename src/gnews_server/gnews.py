@@ -9,6 +9,7 @@ from mcp.server.fastmcp import FastMCP
 GNEWS_API_BASE_URL = "https://gnews.io/api/v4"
 REQUEST_TIMEOUT_SECONDS = 30.0
 
+#Adapted from https://mcpplaygroundonline.com/blog/mcp-localhost-cors-connection-refused#host
 mcp = FastMCP(
     "GNews",
     transport_security=TransportSecuritySettings(
